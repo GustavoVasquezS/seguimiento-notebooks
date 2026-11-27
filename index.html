@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seguimiento de notebooks</title>
+  <meta name="description" content="Ranking precio-calidad e historial de precios de notebooks con GPU NVIDIA en tiendas chilenas.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <script src="vendor/d3.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main class="nb">
+  <header id="resumen">
+    <h1>Seguimiento de notebooks</h1>
+    <p class="lead" id="lead">Cargando precios…</p>
+    <p class="sub">Presupuesto $600.000–$1.300.000 · 15–16" · mín. 16 GB RAM y 512 GB · GPU NVIDIA dedicada con 8 GB de VRAM. Última revisión: <span id="last-check">—</span></p>
+  </header>
+
+  <section class="cards" id="tarjetas">
+    <div class="card">
+      <span class="card-label">RTX 5060 más barata con stock (lo mejor para IA)</span>
+      <div id="card-5060">—</div>
+    </div>
+    <div class="card">
+      <span class="card-label">Más barato con 8 GB de VRAM</span>
+      <div id="card-cheap">—</div>
+    </div>
+    <div class="card">
+      <span class="card-label">Mayor baja desde el inicio del seguimiento</span>
+      <div id="card-drop">—</div>
+    </div>
+  </section>
+
+  <section id="ranking">
+    <h2>Ranking precio-calidad</h2>
+    <p class="sub">Valor = puntos de calidad por cada $100.000 del mejor precio actual. Los equipos sin stock quedan al final.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Equipo</th><th>GPU</th><th>CPU</th><th>RAM / SSD</th>
+          <th class="num">Puntaje</th><th class="num">Mejor precio</th><th>Tienda</th>
+          <th class="num">Valor</th><th class="num">Cambio</th><th class="num">Mínimo visto</th>
+        </tr></thead>
+        <tbody id="ranking-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="historial">
+    <div class="row">
+      <h2>Precio en el tiempo</h2>
+      <select id="chart-pick" aria-label="Equipo a graficar"></select>
+    </div>
+    <p class="sub">Con "Todos los equipos" se ve el mejor precio de cada uno. Al elegir uno, se ve cada tienda por separado. La línea punteada es el tope de $1.300.000.</p>
+    <div class="chartbox"><div class="chart" id="grafico"></div></div>
+  </section>
+
+  <section id="ofertas">
+    <h2>Todas las ofertas de la última revisión</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>Equipo</th><th>Tienda</th><th class="num">Precio</th><th>Condición</th><th class="num">Precio normal</th><th>Nota</th>
+        </tr></thead>
+        <tbody id="ofertas-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="notas">
+    <summary>Cómo se arma el puntaje y qué tener en cuenta</summary>
+    <ul>
+      <li>El puntaje (máx. 100) suma GPU (50), CPU (15), RAM (10), SSD (10), pantalla (10) y reseñas (5). La GPU pesa más porque la memoria de video (VRAM) decide qué modelos de IA se pueden correr en el equipo.</li>
+      <li>Todas las GPU de la lista tienen 8 GB de VRAM. La RTX 5060 rinde bastante más que la RTX 5050, y la RTX 4060 es de la generación anterior.</li>
+      <li>El precio mostrado es el más bajo que se puede pagar sin tarjetas de tienda (CMR, Cencosud, Ripley o Lider BCI): precio internet con tarjeta de crédito bancaria, o por transferencia o débito. El precio con tarjeta de tienda aparece solo como nota.</li>
+      <li>Solo se registran precios de equipos con stock confirmado en la página de la tienda.</li>
+    </ul>
+  </details>
+
+  <footer>
+    Precios referenciales tomados de las páginas públicas de cada tienda. Pueden cambiar en cualquier momento: confirma siempre en la tienda antes de comprar. Este sitio no tiene relación con las tiendas ni con las marcas mencionadas.
+  </footer>
+</main>
+</body>
+</html>
