@@ -33,30 +33,36 @@ docs/despliegue.md         Pasos para GitHub y Vercel
 
 `data/equipos.json` → `{ rows, meta }`. Cada fila: `id` (minúsculas, números y guiones), `equipo`, `gpu`, `cpu`, `ram`, `ssd`, `pantalla`, `pts_gpu`, `pts_cpu`, `pts_ram`, `pts_ssd`, `pts_pantalla`, `pts_resenas`, `puntaje` (= suma de los pts), `resena`, `nota`.
 
-`data/precios.json` → `{ rows, meta }`. Cada fila: `fecha` (ISO con offset de Chile, p. ej. `2026-11-27T09:02:00-03:00`), `equipo_id`, `tienda`, `precio` (entero CLP), `condicion`, `precio_normal` (entero o `null`), `url` (link directo, sin afiliados), `nota`, y opcional `stock: "agotado"`.
+`data/precios.json` → `{ rows, meta }`. Cada fila: `fecha` (ISO con offset de Chile, p. ej. `2026-11-27T09:02:00-03:00`), `equipo_id`, `tienda`, `precio` (entero CLP), `condicion`, `precio_normal` (entero o `null`), `url` (link directo, sin afiliados), `nota`, y opcional `stock: "agotado"` (solo en filas antiguas; ver regla 4).
 
 Reglas que no se rompen:
 
 1. **Solo se agregan filas al final de `precios.json`.** Nunca se borran ni se editan filas antiguas: son el historial.
 2. Todas las filas de una misma revisión llevan **la misma `fecha`**.
-3. **Precio que se registra:** el más bajo que se puede pagar **sin tarjetas de tienda** (CMR, Cencosud, Ripley, Lider BCI): precio internet con tarjeta de crédito bancaria, o transferencia/débito, o cupón que no exija tarjeta de tienda. El precio con tarjeta de tienda va solo en `nota`. Condiciones usadas: `Internet (cualquier tarjeta)`, `Transferencia o débito`, `Con cupón`, `Promo <banco>`.
-4. **Stock confirmado:** solo se registra una tienda si su página permite comprar. Si está agotada o no se pudo verificar, no se agrega fila. Un equipo sin filas en la revisión más reciente aparece como "sin stock".
+3. **Precio que se registra:** el más bajo que se puede pagar **sin tarjetas de tienda** (CMR, Cencosud, Ripley, Lider BCI): precio internet con tarjeta de crédito bancaria, o transferencia/débito, o cupón que no exija tarjeta de tienda. El precio con tarjeta de tienda va solo en `nota`. Condiciones para filas nuevas: `Internet (cualquier tarjeta)`, `Transferencia o débito`, `Con cupón`, `Promo <banco>`. En la primera revisión (25-nov-2026 08:40) también se usaron `Internet` y `Todo medio de pago`; quedan así en el historial, pero no se usan en filas nuevas.
+4. **Stock confirmado:** solo se registra una tienda si su página permite comprar. Si está agotada o no se pudo verificar, no se agrega fila. Un equipo sin filas en la revisión más reciente aparece como "sin stock". La primera revisión tiene una fila con `stock: "agotado"` (victus-5050 en Paris); el código y el validador la aceptan para no romper el historial, pero las filas nuevas no llevan ese campo.
 5. No inventar precios. Si un agregador (SoloTodo, Knasta) muestra algo que la tienda no confirma, se anota en `nota` y no se usa como precio.
 
 ## Cómo se calcula el ranking
 
-- Puntaje (máx. 100): GPU 50 (RTX 5060 = 45, RTX 4060 = 40, RTX 5050 = 35, o 32 si es de 75 W o menos), CPU 15, RAM 10 (16 GB = 7, o 6 en un solo módulo; 24 GB = 9; 32 GB = 10), SSD 10 (512 GB = 5, 1 TB = 9), pantalla 10 (1080p 144 Hz = 6; 1200p o 2K a 165 Hz = 8), reseñas 5. La GPU pesa más porque la VRAM decide qué modelos de IA corren en el equipo.
+- Puntaje (máx. 100). La GPU pesa más porque la VRAM decide qué modelos de IA corren en el equipo.
+  - GPU 50: RTX 5060 = 45, RTX 4060 = 40, RTX 5050 = 35, o 32 si es de 75 W o menos o si las reseñas muestran menos rendimiento que otras RTX 5050.
+  - CPU 15: relativo dentro del grupo. 15 = la más potente (Core i7-14650HX); 14 = Ryzen AI 7 350; 10–12 = Core i5/i7 HX o H de 13.ª gen y Ryzen 7 serie 200; 8 = generación más antigua (Ryzen 7 170, Zen 3+).
+  - RAM 10: 16 GB = 7, o 6 si viene en un solo módulo (confirmado o probable; si no está confirmado, se dice en `nota`); 24 GB = 9; 32 GB = 10.
+  - SSD 10: 512 GB = 5, 1 TB = 9.
+  - Pantalla 10: 1080p a 144 o 165 Hz = 6; 1200p a 144 Hz = 7; 1200p o 2K a 165 Hz = 8.
+  - Reseñas 5: según notas publicadas (Notebookcheck, PC Gamer, valoraciones en tiendas); sin reseñas todavía = 3.
 - Valor = puntaje / (mejor precio actual / 100.000). Ordena primero los equipos con stock y luego por valor.
 - Requisitos de un equipo nuevo: 15–16", ≥16 GB RAM, ≥512 GB SSD, NVIDIA RTX 5050/5060/4060 o superior con ≥8 GB de VRAM, precio pagable entre $600.000 y $1.400.000, con stock, vendido en Chile.
-- Tope de presupuesto mostrado en la página: `PRESUPUESTO = 1300000` en `app.js`.
+- Tope de presupuesto mostrado en la página: `PRESUPUESTO = 1300000` en `app.js` (la página dice "Presupuesto $600.000–$1.300.000"). El límite para sumar un equipo es más amplio ($1.400.000) para seguir los que están un poco sobre el tope por si bajan; en el ranking aparecen como "sobre tope". Otras tiendas pueden tener precios más altos que ese límite: lo que cuenta es el mejor precio.
 
 ## Privacidad
 
-El repositorio es público: no agregar datos personales del dueño (nombre real completo, bancos o tarjetas que usa, dirección, correos). Hablar siempre de "el comprador" o del uso general.
+El repositorio es público: no agregar datos personales del dueño (nombre real completo, bancos o tarjetas que usa, dirección, correos). Hablar siempre de "el comprador" o del uso general. Los commits se firman con el correo noreply de GitHub, no con un correo personal (`git config --local user.email`).
 
 ## Estado y próximos pasos
 
 - [x] Proyecto local creado desde el panel de Claude, con el historial hasta el 27-nov-2026 09:02.
-- [ ] Primer commit y repositorio en GitHub (`docs/despliegue.md`).
+- [x] Primer commit y repositorio en GitHub: <https://github.com/GustavoVasquezS/seguimiento-notebooks> (`docs/despliegue.md`).
 - [ ] Publicar en Vercel conectado al repositorio (cada push redespliega).
 - [ ] Opcional: que la revisión automática de precios haga commit de `data/precios.json` en GitHub en vez de escribir en el panel de Claude. La tarea programada actual termina el 29-nov-2026.
