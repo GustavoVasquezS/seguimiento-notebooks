@@ -41,6 +41,7 @@ Una tarea programada de Claude Code en la nube corre a las 10:00 y a las 19:00. 
 
 - confirma en la tienda el precio pagable sin tarjeta de tienda y el stock;
 - si cumple los requisitos, lo agrega a `equipos.json` con su `solotodo_id` y su puntaje según la escala (máximo 2 por revisión);
+- si no cumple, lo anota en `data/descartados.json` con el motivo, para no revisarlo de nuevo;
 - revisa los avisos del validador (saltos de más de 25 %) y deja una nota si algo no cuadra.
 
 Después corre `npm run validar`, hace commit y push. Los precios del equipo nuevo llegan en la siguiente revisión de cada hora.

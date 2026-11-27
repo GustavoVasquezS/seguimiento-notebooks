@@ -1,5 +1,5 @@
 {
- "nota": "Notebooks en SoloTodo que cumplen GPU, RAM, SSD, pantalla y precio (oferta ≤ $1.400.000) y no están en equipos.json. Claude los revisa, confirma precio pagable y stock en la tienda, y agrega los que sirvan con su puntaje.",
+ "nota": "Notebooks en SoloTodo que cumplen GPU, RAM, SSD, pantalla y precio (oferta ≤ $1.400.000) y no están en equipos.json ni en descartados.json. Claude los revisa, confirma precio pagable y stock en la tienda, y agrega los que sirvan con su puntaje.",
  "rows": [
   {
    "solotodo_id": 255322,

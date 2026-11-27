@@ -2,7 +2,7 @@
 // Escribe data/candidatos.json para que Claude los revise (ver docs/automatizacion.md).
 // Uso: node scripts/buscar-candidatos.mjs
 // El archivo no guarda precios ni horas: así solo cambia (y hace commit) cuando aparece o sale un candidato.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
@@ -18,7 +18,9 @@ const pedir = async (u) => {
 };
 
 const equipos = JSON.parse(readFileSync(RAIZ + 'data/equipos.json', 'utf8')).rows;
-const conocidos = new Set(equipos.map((e) => e.solotodo_id).filter(Boolean));
+// data/descartados.json: candidatos que Claude ya revisó y no cumplen ({ rows: [{ solotodo_id, motivo, fecha }] }).
+const descartados = existsSync(RAIZ + 'data/descartados.json') ? JSON.parse(readFileSync(RAIZ + 'data/descartados.json', 'utf8')).rows : [];
+const conocidos = new Set([...equipos.map((e) => e.solotodo_id), ...descartados.map((d) => d.solotodo_id)].filter(Boolean));
 const vistos = new Map();
 
 for (const q of BUSQUEDAS) {
@@ -49,7 +51,7 @@ for (const q of BUSQUEDAS) {
 
 const rows = [...vistos.values()].sort((a, b) => a.solotodo_id - b.solotodo_id);
 const out = {
-  nota: 'Notebooks en SoloTodo que cumplen GPU, RAM, SSD, pantalla y precio (oferta ≤ $1.400.000) y no están en equipos.json. Claude los revisa, confirma precio pagable y stock en la tienda, y agrega los que sirvan con su puntaje.',
+  nota: 'Notebooks en SoloTodo que cumplen GPU, RAM, SSD, pantalla y precio (oferta ≤ $1.400.000) y no están en equipos.json ni en descartados.json. Claude los revisa, confirma precio pagable y stock en la tienda, y agrega los que sirvan con su puntaje.',
   rows
 };
 writeFileSync(RAIZ + 'data/candidatos.json', JSON.stringify(out, null, 1) + '\n');
