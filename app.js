@@ -179,6 +179,20 @@ if (typeof document !== 'undefined') {
     }
   }
 
+  // La revisión automática solo hace commit si cambió algo. Para mostrar la hora de la última revisión
+  // (aunque no haya traído cambios) se consulta la última ejecución exitosa del workflow en GitHub.
+  async function revisionSinCambios(last) {
+    try {
+      const r = await fetch('https://api.github.com/repos/GustavoVasquezS/seguimiento-notebooks/actions/workflows/precios.yml/runs?status=success&per_page=1');
+      if (!r.ok) return;
+      const run = (await r.json()).workflow_runs?.[0];
+      if (run && t(run.updated_at) > t(last) + 5 * 60e3) {
+        $('last-check').textContent = 'Revisado ' + when(run.updated_at) + ' · sin cambios';
+        $('last-check').title = 'Último cambio de precios: ' + when(last);
+      }
+    } catch { /* sin conexión a GitHub: queda la fecha de los datos */ }
+  }
+
   /* ----- Piezas ----- */
 
   const ring = (p) => {
@@ -206,6 +220,7 @@ if (typeof document !== 'undefined') {
   function render() {
     const last = DATA.precios.map((r) => r.fecha).sort((a, b) => t(b) - t(a))[0];
     $('last-check').textContent = 'Revisado ' + when(last);
+    revisionSinCambios(last);
     renderResumen();
     renderRanking();
     renderOfertas();

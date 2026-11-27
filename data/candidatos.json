@@ -1,0 +1,95 @@
+{
+ "nota": "Notebooks en SoloTodo que cumplen GPU, RAM, SSD, pantalla y precio (oferta ≤ $1.400.000) y no están en equipos.json. Claude los revisa, confirma precio pagable y stock en la tienda, y agrega los que sirvan con su puntaje.",
+ "rows": [
+  {
+   "solotodo_id": 255322,
+   "nombre": "HP Victus 16-R1015LA [A14LXLA]",
+   "gpu": "NVIDIA GeForce RTX 4060 (8 GB)",
+   "cpu": "Intel Core i7-14650HX",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "1 TB",
+   "pantalla": "LED 16.1\" (1920x1080) 144 Hz",
+   "ficha": "https://www.solotodo.cl/products/255322"
+  },
+  {
+   "solotodo_id": 378949,
+   "nombre": "Gigabyte Gaming A16 3TH [3THK3LA893PD]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "AMD Ryzen 7 260",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 16.0\" (1920x1200) 165 Hz",
+   "ficha": "https://www.solotodo.cl/products/378949"
+  },
+  {
+   "solotodo_id": 392514,
+   "nombre": "Lenovo LOQ 15IRX10 [83JE00UQCL]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "Intel Core i5-13450HX",
+   "ram": "16 GB DDR5 (4800 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 15.6\" (1920x1080) 144 Hz",
+   "ficha": "https://www.solotodo.cl/products/392514"
+  },
+  {
+   "solotodo_id": 397469,
+   "nombre": "Acer Nitro V ANV15-52-57BB",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "Intel Core i5-13420H",
+   "ram": "16 GB DDR4 (3200 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 15.6\" (1920x1080) 165 Hz",
+   "ficha": "https://www.solotodo.cl/products/397469"
+  },
+  {
+   "solotodo_id": 401548,
+   "nombre": "ASUS TUF Gaming 16 FX610JM-TU111W [90NR0QT1-M006D0]",
+   "gpu": "NVIDIA GeForce RTX 5060 (8 GB)",
+   "cpu": "Intel Core i7-14650HX",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 16.0\" (1920x1200) 144 Hz",
+   "ficha": "https://www.solotodo.cl/products/401548"
+  },
+  {
+   "solotodo_id": 407886,
+   "nombre": "ASUS TUF Gaming 16 FX610JH-TU119W [90NR0QS1-M006T0]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "Intel Core i5-i5-14450HX",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 16.0\" (1920x1200) 144 Hz",
+   "ficha": "https://www.solotodo.cl/products/407886"
+  },
+  {
+   "solotodo_id": 408440,
+   "nombre": "Acer Nitro V15 Nitro V 15 ANV15-A31-R88H-2 [NH.U3NAL.00A.2]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "AMD Ryzen 7 170",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 15.6\" (1920x1080) 165 Hz",
+   "ficha": "https://www.solotodo.cl/products/408440"
+  },
+  {
+   "solotodo_id": 422540,
+   "nombre": "MSI Cyborg 15 C13WE-093US",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "Intel Core i5-13420H",
+   "ram": "16 GB DDR5 (4800 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 15.6\" (1920x1080) 144 Hz",
+   "ficha": "https://www.solotodo.cl/products/422540"
+  },
+  {
+   "solotodo_id": 428416,
+   "nombre": "ASUS TUF Gaming 16 FX610JH-TU119W (clone) [90NR0QS1-M006T0]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "Intel Core i5-i5-14450HX",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 16.0\" (1920x1200) 144 Hz",
+   "ficha": "https://www.solotodo.cl/products/428416"
+  }
+ ]
+}

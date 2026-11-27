@@ -16,6 +16,8 @@ Pensado primero para celular, con una pestaña por tema:
 
 Solo se consideran precios pagables sin tarjetas de tienda y de equipos con stock confirmado.
 
+Los precios se revisan solos cada hora (página de la tienda o SoloTodo) y Claude busca equipos nuevos dos veces al día: ver [`docs/automatizacion.md`](docs/automatizacion.md).
+
 ## Usarlo en tu computador
 
 Requiere [Node.js](https://nodejs.org) 18 o superior.

@@ -24,7 +24,7 @@ const REQ_MIN = 600000, REQ_MAX = 1400000;        // precio pagable exigido a un
 const SALTO = 0.25;                                // variación contra la fila anterior que conviene revisar
 const MAX_NUEVOS = 2;                              // equipos nuevos por revisión
 const PTS_MAX = { pts_gpu: 50, pts_cpu: 15, pts_ram: 10, pts_ssd: 10, pts_pantalla: 10, pts_resenas: 5 };
-const CAMPOS_EQUIPO = ['id', 'equipo', 'gpu', 'cpu', 'ram', 'ssd', 'pantalla', ...Object.keys(PTS_MAX), 'puntaje', 'resena', 'nota'];
+const CAMPOS_EQUIPO = ['id', 'solotodo_id', 'equipo', 'gpu', 'cpu', 'ram', 'ssd', 'pantalla', ...Object.keys(PTS_MAX), 'puntaje', 'resena', 'nota'];
 const CAMPOS_PRECIO = ['fecha', 'equipo_id', 'tienda', 'precio', 'condicion', 'precio_normal', 'url', 'nota', 'stock'];
 const RASTREO = /[?&#](utm_[a-z]+|gclid|fbclid|aff[a-z_]*|ref|tag|tracking[a-z_]*)=/i;
 const FECHA = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00-0[34]:00$/;
@@ -64,12 +64,18 @@ if (basePrecios == null || baseEquipos == null) {
 /* ---------- equipos.json ---------- */
 
 const ids = new Set();
+const solotodo = new Set();
 equipos.forEach((e, n) => {
   const d = `equipos[${n}] (${e.id})`;
   if (!/^[a-z0-9-]+$/.test(e.id ?? '')) errores.push(`${d}: id inválido (solo minúsculas, números y guiones)`);
   if (ids.has(e.id)) errores.push(`${d}: id repetido`);
   ids.add(e.id);
   Object.keys(e).filter((k) => !CAMPOS_EQUIPO.includes(k)).forEach((k) => errores.push(`${d}: campo desconocido "${k}"`));
+  if ('solotodo_id' in e) {
+    if (!Number.isInteger(e.solotodo_id) || e.solotodo_id <= 0) errores.push(`${d}: solotodo_id debe ser un entero positivo`);
+    else if (solotodo.has(e.solotodo_id)) errores.push(`${d}: solotodo_id repetido`);
+    solotodo.add(e.solotodo_id);
+  }
   ['equipo', 'gpu', 'cpu', 'ram', 'ssd', 'pantalla'].forEach((k) => { if (!e[k]) errores.push(`${d}: falta ${k}`); });
   ['resena', 'nota'].forEach((k) => { if (typeof e[k] !== 'string') errores.push(`${d}: ${k} debe ser texto (puede ir vacío)`); });
   let suma = 0;

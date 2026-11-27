@@ -19,7 +19,12 @@ vendor/d3.min.js           Librería de gráficos (d3 v7.9.0)
 app.js                     Cálculos puros (calcActual, calcSerie, calcOfertas) + dibujo de la página (pestañas, tarjetas, gráfico)
 data/equipos.json          Equipos candidatos, ficha y puntaje
 data/precios.json          Historial: una fila por tienda y equipo en cada revisión
+data/candidatos.json       Notebooks de SoloTodo que cumplen los requisitos y aún no están en equipos.json
 scripts/validar-datos.mjs  Valida los JSON y que los cálculos no fallen
+scripts/revisar-precios.mjs   Revisión automática de precios (cada hora en GitHub Actions)
+scripts/buscar-candidatos.mjs Escribe data/candidatos.json
+.github/workflows/precios.yml Corre la revisión cada hora y hace push si hubo cambios
+docs/automatizacion.md     Cómo funciona la actualización automática
 docs/actualizar-precios.md Procedimiento para una revisión de precios
 docs/despliegue.md         Pasos para GitHub y Vercel
 ```
@@ -46,7 +51,7 @@ docs/despliegue.md         Pasos para GitHub y Vercel
 
 ## Datos
 
-`data/equipos.json` → `{ rows, meta }`. Cada fila: `id` (minúsculas, números y guiones), `equipo`, `gpu`, `cpu`, `ram`, `ssd`, `pantalla`, `pts_gpu`, `pts_cpu`, `pts_ram`, `pts_ssd`, `pts_pantalla`, `pts_resenas`, `puntaje` (= suma de los pts), `resena`, `nota`.
+`data/equipos.json` → `{ rows, meta }`. Cada fila: `id` (minúsculas, números y guiones), `solotodo_id` (opcional: id del producto en SoloTodo, para la revisión automática), `equipo`, `gpu`, `cpu`, `ram`, `ssd`, `pantalla`, `pts_gpu`, `pts_cpu`, `pts_ram`, `pts_ssd`, `pts_pantalla`, `pts_resenas`, `puntaje` (= suma de los pts), `resena`, `nota`.
 
 `data/precios.json` → `{ rows, meta }`. Cada fila: `fecha` (ISO con offset de Chile, p. ej. `2026-11-27T09:02:00-03:00`), `equipo_id`, `tienda`, `precio` (entero CLP), `condicion`, `precio_normal` (entero o `null`), `url` (link directo, sin afiliados), `nota`, y opcional `stock: "agotado"` (solo en filas antiguas; ver regla 4).
 
@@ -55,8 +60,8 @@ Reglas que no se rompen:
 1. **Solo se agregan filas al final de `precios.json`.** Nunca se borran ni se editan filas antiguas: son el historial.
 2. Todas las filas de una misma revisión llevan **la misma `fecha`**.
 3. **Precio que se registra:** el más bajo que se puede pagar **sin tarjetas de tienda** (CMR, Cencosud, Ripley, Lider BCI): precio internet con tarjeta de crédito bancaria, o transferencia/débito, o cupón que no exija tarjeta de tienda. El precio con tarjeta de tienda va solo en `nota`. Condiciones para filas nuevas: `Internet (cualquier tarjeta)`, `Transferencia o débito`, `Con cupón`, `Promo <banco>`. En la primera revisión (25-nov-2026 08:40) también se usaron `Internet` y `Todo medio de pago`; quedan así en el historial, pero no se usan en filas nuevas.
-4. **Stock confirmado:** solo se registra una tienda si su página permite comprar. Si está agotada o no se pudo verificar, no se agrega fila. Un equipo sin filas en la revisión más reciente aparece como "sin stock". La primera revisión tiene una fila con `stock: "agotado"` (victus-5050 en Paris); el código y el validador la aceptan para no romper el historial, pero las filas nuevas no llevan ese campo.
-5. No inventar precios. Si un agregador (SoloTodo, Knasta) muestra algo que la tienda no confirma, se anota en `nota` y no se usa como precio.
+4. **Stock confirmado:** solo se registra una tienda si su página permite comprar. Si está agotada o no se pudo verificar, no se agrega fila. Un equipo sin filas en la revisión más reciente aparece como "sin stock". La primera revisión tiene una fila con `stock: "agotado"` (victus-5050 en Paris); el código y el validador la aceptan para no romper el historial, pero las filas nuevas no llevan ese campo. En la revisión automática cuenta como stock el botón de compra en la página o la disponibilidad reciente en SoloTodo; si una tienda que tenía stock en la revisión anterior no se puede verificar, esa revisión no se escribe (para no mostrar un "sin stock" falso).
+5. No inventar precios. Fuentes válidas, en orden: la página de la tienda; o la API pública de SoloTodo si su dato tiene menos de 2 horas (en la revisión automática, para tiendas que no se pueden leer directo, como Falabella o Ripley). La fila dice su fuente en `nota` ("Leído en la tienda" o "Fuente: SoloTodo (hh:mm)"). En SoloTodo el precio oferta de Falabella, Paris, Ripley, Lider y Hites es con tarjeta de tienda: se registra el precio normal. Otros agregadores (Knasta) solo van en `nota`. Decidido el 27-nov-2026.
 
 ## Cómo se calcula el ranking
 
@@ -81,4 +86,4 @@ El repositorio es público: no agregar datos personales del dueño (nombre real 
 - [x] Primer commit y repositorio en GitHub: <https://github.com/GustavoVasquezS/seguimiento-notebooks> (`docs/despliegue.md`).
 - [x] Publicado en Vercel conectado al repositorio (cada push redespliega): <https://seguimiento-notebooks.vercel.app>
 - [x] Diseño para celular con pestañas y detalle desplegable.
-- [ ] Opcional: que la revisión automática de precios haga commit de `data/precios.json` en GitHub en vez de escribir en el panel de Claude. La tarea programada actual termina el 29-nov-2026.
+- [x] Revisión automática cada hora con GitHub Actions + SoloTodo, y Claude 2 veces al día para candidatos nuevos (`docs/automatizacion.md`). La tarea antigua del panel de Claude termina el 29-nov-2026.
