@@ -13,16 +13,28 @@ Sitio web estático que muestra un **ranking precio-calidad** y el **historial d
 ## Estructura
 
 ```
-index.html                 Página (estructura y textos fijos)
-styles.css                 Estilos (modo claro y oscuro)
+index.html                 Página: pestañas Resumen, Ranking, Precios, Ofertas e Info, y textos fijos
+styles.css                 Estilos (primero para celular; modo claro y oscuro)
 vendor/d3.min.js           Librería de gráficos (d3 v7.9.0)
-app.js                     Cálculos puros (calcActual, calcSerie, calcOfertas) + dibujo de la página
+app.js                     Cálculos puros (calcActual, calcSerie, calcOfertas) + dibujo de la página (pestañas, tarjetas, gráfico)
 data/equipos.json          Equipos candidatos, ficha y puntaje
 data/precios.json          Historial: una fila por tienda y equipo en cada revisión
 scripts/validar-datos.mjs  Valida los JSON y que los cálculos no fallen
 docs/actualizar-precios.md Procedimiento para una revisión de precios
 docs/despliegue.md         Pasos para GitHub y Vercel
 ```
+
+## Diseño de la página
+
+- Primero para celular (desde 360 px de ancho). Las pestañas siguen el patrón de los comparadores: puntaje en un círculo, precio primero y la ficha expandible.
+  - **Resumen:** el mejor precio-calidad y tres destacados.
+  - **Ranking:** tarjetas que se expanden con la ficha, el desglose del puntaje y el precio.
+  - **Precios:** el gráfico.
+  - **Ofertas:** tiendas agrupadas por equipo.
+  - **Info:** la metodología en preguntas desplegables.
+- Cada pestaña tiene su enlace (`#ranking`, `#precios`…), que sirve para compartir y para el botón atrás.
+- Textos breves a la vista y el detalle en `<details>`. Botones y pestañas de al menos 44 px de alto.
+- Para probar en tamaño celular: `npm run dev` y las herramientas de desarrollo del navegador (Ctrl+Shift+M).
 
 ## Comandos
 
@@ -67,5 +79,6 @@ El repositorio es público: no agregar datos personales del dueño (nombre real 
 
 - [x] Proyecto local creado desde el panel de Claude, con el historial hasta el 27-nov-2026 09:02.
 - [x] Primer commit y repositorio en GitHub: <https://github.com/GustavoVasquezS/seguimiento-notebooks> (`docs/despliegue.md`).
-- [ ] Publicar en Vercel conectado al repositorio (cada push redespliega).
+- [x] Publicado en Vercel conectado al repositorio (cada push redespliega): <https://seguimiento-notebooks.vercel.app>
+- [x] Diseño para celular con pestañas y detalle desplegable.
 - [ ] Opcional: que la revisión automática de precios haga commit de `data/precios.json` en GitHub en vez de escribir en el panel de Claude. La tarea programada actual termina el 29-nov-2026.

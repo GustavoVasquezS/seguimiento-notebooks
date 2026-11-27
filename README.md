@@ -2,12 +2,17 @@
 
 Ranking precio-calidad e historial de precios de notebooks con GPU NVIDIA (RTX 5050, 5060 y 4060) en tiendas chilenas. Pensado para elegir un equipo que sirva para programar, probar modelos de IA en el propio computador y jugar de vez en cuando.
 
+Sitio: <https://seguimiento-notebooks.vercel.app>
+
 ## Qué muestra
 
-- **Ranking precio-calidad:** puntos de calidad por cada $100.000 del mejor precio actual.
-- **Tarjetas resumen:** la RTX 5060 más barata con stock, el equipo más barato con 8 GB de VRAM y la mayor baja de precio.
-- **Gráfico de precio en el tiempo:** mejor precio de cada equipo, o cada tienda por separado.
-- **Todas las ofertas** de la última revisión, con link directo a la tienda.
+Pensado primero para celular, con una pestaña por tema:
+
+- **Resumen:** el mejor precio-calidad del momento, la RTX 5060 más barata, el equipo más barato y la mayor baja.
+- **Ranking:** puntos de calidad por cada $100.000. Se puede ordenar por valor, puntaje o precio y dejar solo los equipos en presupuesto. Cada equipo se expande para ver su ficha, el desglose del puntaje y su precio.
+- **Precios:** gráfico del mejor precio de cada equipo en el tiempo, o de un equipo tienda por tienda.
+- **Ofertas:** las tiendas de la última revisión agrupadas por equipo, con link directo.
+- **Info:** cómo se calculan el precio, el puntaje y el valor.
 
 Solo se consideran precios pagables sin tarjetas de tienda y de equipos con stock confirmado.
 

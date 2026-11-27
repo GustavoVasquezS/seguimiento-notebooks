@@ -2,86 +2,107 @@
 <html lang="es-CL">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Seguimiento de notebooks</title>
   <meta name="description" content="Ranking precio-calidad e historial de precios de notebooks con GPU NVIDIA en tiendas chilenas.">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
   <script src="vendor/d3.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-<main class="nb">
-  <header id="resumen">
+<header class="top">
+  <div class="top-in">
     <h1>Seguimiento de notebooks</h1>
-    <p class="lead" id="lead">Cargando precios…</p>
-    <p class="sub">Presupuesto $600.000–$1.300.000 · 15–16" · mín. 16 GB RAM y 512 GB · GPU NVIDIA dedicada con 8 GB de VRAM. Última revisión: <span id="last-check">—</span></p>
-  </header>
+    <span class="small" id="last-check">Cargando…</span>
+  </div>
+</header>
 
-  <section class="cards" id="tarjetas">
-    <div class="card">
-      <span class="card-label">RTX 5060 más barata con stock (lo mejor para IA)</span>
-      <div id="card-5060">—</div>
-    </div>
-    <div class="card">
-      <span class="card-label">Más barato con 8 GB de VRAM</span>
-      <div id="card-cheap">—</div>
-    </div>
-    <div class="card">
-      <span class="card-label">Mayor baja desde el inicio del seguimiento</span>
-      <div id="card-drop">—</div>
-    </div>
+<nav class="tabs" id="tabs" aria-label="Secciones">
+  <div class="tabs-in" role="tablist">
+    <button role="tab" id="tab-resumen" aria-controls="p-resumen" aria-selected="true">Resumen</button>
+    <button role="tab" id="tab-ranking" aria-controls="p-ranking" aria-selected="false" tabindex="-1">Ranking</button>
+    <button role="tab" id="tab-precios" aria-controls="p-precios" aria-selected="false" tabindex="-1">Precios</button>
+    <button role="tab" id="tab-ofertas" aria-controls="p-ofertas" aria-selected="false" tabindex="-1">Ofertas</button>
+    <button role="tab" id="tab-info" aria-controls="p-info" aria-selected="false" tabindex="-1">Info</button>
+  </div>
+</nav>
+
+<main class="nb" id="contenido">
+  <section class="panel" id="p-resumen" role="tabpanel" aria-labelledby="tab-resumen">
+    <article class="hero" id="hero"><p class="small">Cargando precios…</p></article>
+    <div class="cards" id="destacados"></div>
+    <p class="sub">15–16" · 16&nbsp;GB RAM · 512&nbsp;GB · RTX con 8&nbsp;GB · tope&nbsp;$1,3&nbsp;M · sin tarjeta de tienda. <a href="#info">Detalles</a></p>
   </section>
 
-  <section id="ranking">
-    <h2>Ranking precio-calidad</h2>
-    <p class="sub">Valor = puntos de calidad por cada $100.000 del mejor precio actual. Los equipos sin stock quedan al final.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr>
-          <th>#</th><th>Equipo</th><th>GPU</th><th>CPU</th><th>RAM / SSD</th>
-          <th class="num">Puntaje</th><th class="num">Mejor precio</th><th>Tienda</th>
-          <th class="num">Valor</th><th class="num">Cambio</th><th class="num">Mínimo visto</th>
-        </tr></thead>
-        <tbody id="ranking-body"></tbody>
-      </table>
+  <section class="panel" id="p-ranking" role="tabpanel" aria-labelledby="tab-ranking" hidden>
+    <div class="toolbar" role="group" aria-label="Ordenar y filtrar">
+      <button class="seg" data-orden="valor" aria-pressed="true">Valor</button>
+      <button class="seg" data-orden="puntaje" aria-pressed="false">Puntaje</button>
+      <button class="seg" data-orden="precio" aria-pressed="false">Precio</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="seg" id="f-presupuesto" aria-pressed="false">En presupuesto</button>
     </div>
+    <p class="sub">Valor = puntos por cada $100.000. Toca un equipo para ver el detalle.</p>
+    <ol class="list" id="ranking-list"></ol>
   </section>
 
-  <section id="historial">
-    <div class="row">
-      <h2>Precio en el tiempo</h2>
-      <select id="chart-pick" aria-label="Equipo a graficar"></select>
-    </div>
-    <p class="sub">Con "Todos los equipos" se ve el mejor precio de cada uno. Al elegir uno, se ve cada tienda por separado. La línea punteada es el tope de $1.300.000.</p>
+  <section class="panel" id="p-precios" role="tabpanel" aria-labelledby="tab-precios" hidden>
+    <select id="chart-pick" aria-label="Equipo a graficar"></select>
     <div class="chartbox"><div class="chart" id="grafico"></div></div>
+    <details class="faq-item">
+      <summary>Cómo leer el gráfico</summary>
+      <div class="faq-body">Con "Todos los equipos" cada línea es el mejor precio con stock de un equipo en cada revisión. Toca un nombre de la leyenda (o elígelo arriba) para ver ese equipo tienda por tienda. La línea punteada es el tope de $1.300.000.</div>
+    </details>
   </section>
 
-  <section id="ofertas">
-    <h2>Todas las ofertas de la última revisión</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr>
-          <th>Equipo</th><th>Tienda</th><th class="num">Precio</th><th>Condición</th><th class="num">Precio normal</th><th>Nota</th>
-        </tr></thead>
-        <tbody id="ofertas-body"></tbody>
-      </table>
+  <section class="panel" id="p-ofertas" role="tabpanel" aria-labelledby="tab-ofertas" hidden>
+    <p class="sub" id="ofertas-sub">Última revisión, agrupada por equipo.</p>
+    <div class="list" id="ofertas-list"></div>
+  </section>
+
+  <section class="panel" id="p-info" role="tabpanel" aria-labelledby="tab-info" hidden>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>¿Qué precio se muestra?<span class="small">El más bajo sin tarjeta de tienda.</span></summary>
+        <div class="faq-body">El precio más bajo que se puede pagar sin tarjetas de tienda (CMR, Cencosud, Ripley o Lider BCI): precio internet con tarjeta de crédito bancaria, transferencia o débito, o un cupón que no exija tarjeta de tienda. El precio con tarjeta de tienda aparece solo en las notas.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cómo se calcula el puntaje?<span class="small">Máximo 100; la GPU vale la mitad.</span></summary>
+        <div class="faq-body">
+          <p>Suma de seis criterios. La GPU pesa más porque su memoria de video (VRAM) decide qué modelos de IA corren en el equipo.</p>
+          <ul>
+            <li><b>GPU (50):</b> RTX&nbsp;5060&nbsp;=&nbsp;45, RTX&nbsp;4060&nbsp;=&nbsp;40, RTX&nbsp;5050&nbsp;=&nbsp;35 (32 si rinde menos).</li>
+            <li><b>CPU (15):</b> relativo dentro del grupo.</li>
+            <li><b>RAM (10):</b> 16&nbsp;GB&nbsp;=&nbsp;7 (6 en un solo módulo), 24&nbsp;GB&nbsp;=&nbsp;9, 32&nbsp;GB&nbsp;=&nbsp;10.</li>
+            <li><b>SSD (10):</b> 512&nbsp;GB&nbsp;=&nbsp;5, 1&nbsp;TB&nbsp;=&nbsp;9.</li>
+            <li><b>Pantalla (10):</b> 1080p&nbsp;=&nbsp;6, 1200p&nbsp;144&nbsp;Hz&nbsp;=&nbsp;7, 1200p o 2K&nbsp;165&nbsp;Hz&nbsp;=&nbsp;8.</li>
+            <li><b>Reseñas (5):</b> notas publicadas; sin reseñas&nbsp;=&nbsp;3.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué es el valor?<span class="small">Puntos por cada $100.000.</span></summary>
+        <div class="faq-body">Valor = puntaje ÷ (mejor precio actual ÷ 100.000). Un valor más alto significa más calidad por peso. El ranking ordena primero los equipos con stock y luego por valor.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuándo un equipo está sin stock?<span class="small">Si no se pudo comprar en la última revisión.</span></summary>
+        <div class="faq-body">Solo se registra una tienda si su página permite comprar. Un equipo que no aparece en ninguna tienda en la última revisión queda como "sin stock", con su último precio visto.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué equipos entran?<span class="small">15–16", 16 GB, 512 GB, RTX con 8 GB.</span></summary>
+        <div class="faq-body">Notebooks de 15 a 16 pulgadas, con al menos 16 GB de RAM y 512 GB de SSD, GPU NVIDIA RTX 5050, 5060, 4060 o superior con 8 GB de VRAM, vendidos en Chile con stock y un precio pagable de hasta $1.400.000. El presupuesto del comprador es $1.300.000; los que están un poco sobre ese tope se siguen por si bajan.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Aviso<span class="small">Precios referenciales.</span></summary>
+        <div class="faq-body">Los precios se tomaron de las páginas públicas de cada tienda en la fecha indicada y pueden cambiar en cualquier momento: confirma siempre en la tienda antes de comprar. Este sitio no tiene relación con las tiendas ni con las marcas mencionadas.</div>
+      </details>
     </div>
   </section>
-
-  <details id="notas">
-    <summary>Cómo se arma el puntaje y qué tener en cuenta</summary>
-    <ul>
-      <li>El puntaje (máx. 100) suma GPU (50), CPU (15), RAM (10), SSD (10), pantalla (10) y reseñas (5). La GPU pesa más porque la memoria de video (VRAM) decide qué modelos de IA se pueden correr en el equipo.</li>
-      <li>Todas las GPU de la lista tienen 8 GB de VRAM. La RTX 5060 rinde bastante más que la RTX 5050, y la RTX 4060 es de la generación anterior.</li>
-      <li>El precio mostrado es el más bajo que se puede pagar sin tarjetas de tienda (CMR, Cencosud, Ripley o Lider BCI): precio internet con tarjeta de crédito bancaria, o por transferencia o débito. El precio con tarjeta de tienda aparece solo como nota.</li>
-      <li>Solo se registran precios de equipos con stock confirmado en la página de la tienda.</li>
-    </ul>
-  </details>
-
-  <footer>
-    Precios referenciales tomados de las páginas públicas de cada tienda. Pueden cambiar en cualquier momento: confirma siempre en la tienda antes de comprar. Este sitio no tiene relación con las tiendas ni con las marcas mencionadas.
-  </footer>
 </main>
+
+<footer class="pie">Precios referenciales: confirma en la tienda antes de comprar. <a href="#info">Más información</a></footer>
 </body>
 </html>
