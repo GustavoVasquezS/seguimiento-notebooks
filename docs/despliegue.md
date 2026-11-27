@@ -1,37 +1,41 @@
 # Despliegue: repositorio local → GitHub → Vercel
 
-## 1. Repositorio local (una sola vez)
+Los comandos sirven igual en PowerShell (Windows), en Git Bash o en macOS/Linux. En VS Code: Terminal → New Terminal, en la carpeta del proyecto.
 
-Abre una terminal en la carpeta del proyecto (en VS Code: Terminal → New Terminal):
+## 1. Repositorio local (hecho)
 
-```bash
+Se creó con:
+
+```powershell
 git init -b main
 git add .
-git commit -m "Primera versión: sitio estático con ranking e historial de precios"
+git commit -m "Primera versión"
 ```
 
-## 2. Subir a GitHub
+**Correo de los commits:** el repositorio es público y cada commit muestra el correo del autor. Usa el correo noreply de GitHub (Settings → Emails → "Keep my email address private"), solo para este repositorio:
 
-**Opción A, con GitHub CLI (`gh`):**
-
-```bash
-gh auth login        # solo si no has iniciado sesión
-gh repo create seguimiento-notebooks --public --source . --remote origin --push
+```powershell
+git config --local user.email "<ID>+<usuario>@users.noreply.github.com"
 ```
 
-**Opción B, desde la web:**
+## 2. Subir a GitHub (repositorio creado)
 
-1. Crea un repositorio vacío llamado `seguimiento-notebooks` en https://github.com/new (sin README, sin .gitignore y sin licencia: ya están en el proyecto).
-2. Conéctalo y sube:
+Repositorio: <https://github.com/GustavoVasquezS/seguimiento-notebooks>
 
-   ```bash
-   git remote add origin https://github.com/GustavoVasquezS/seguimiento-notebooks.git
-   git push -u origin main
-   ```
+La primera vez:
+
+```powershell
+git remote add origin https://github.com/GustavoVasquezS/seguimiento-notebooks.git
+git push -u origin main
+```
+
+Después basta con `git push`.
+
+Si se crea de nuevo en otra cuenta: repositorio vacío en <https://github.com/new>, sin README, sin .gitignore y sin licencia (ya están en el proyecto). Con GitHub CLI (`winget install GitHub.cli`, luego `gh auth login`) también sirve `gh repo create seguimiento-notebooks --public --source . --remote origin --push`.
 
 ## 3. Publicar en Vercel
 
-1. Entra a https://vercel.com/new con tu cuenta de GitHub.
+1. Entra a <https://vercel.com/new> con tu cuenta de GitHub.
 2. Importa el repositorio `seguimiento-notebooks`.
 3. Configuración:
    - **Framework Preset:** Other
@@ -46,7 +50,7 @@ Desde ahí, cada `git push` a `main` publica una versión nueva sola. Los JSON d
 
 ## 4. Revisar antes de cada push
 
-```bash
+```powershell
 npm run validar
 npm run dev   # mirar http://localhost:3000
 ```
