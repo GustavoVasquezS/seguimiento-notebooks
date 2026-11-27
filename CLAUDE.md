@@ -27,7 +27,10 @@ docs/despliegue.md         Pasos para GitHub y Vercel
 ## Comandos
 
 - `npm run dev` → sirve el sitio en http://localhost:3000 (abrir `index.html` directo no sirve: `fetch` necesita un servidor).
-- `npm run validar` → valida los datos. **Correrlo antes de cada commit que toque `data/`.**
+- `npm run validar` → valida los datos. **Correrlo antes de cada commit que toque `data/`.** Los errores lo hacen fallar y los avisos solo se muestran.
+  - Errores: formato y campos, condiciones permitidas, `stock` y condiciones antiguas solo en la primera revisión, precio entre $300.000 y $3.000.000, `precio_normal` ≥ precio, filas repetidas, fechas futuras, URL con rastreo o afiliado, pts fuera de escala, y que las filas de `precios.json` en `HEAD` sigan iguales y en el mismo orden (solo se agrega al final).
+  - Avisos: filas nuevas con más de una fecha, saltos de más de 25 % en la misma tienda, más de 2 equipos nuevos, equipo nuevo fuera de $600.000–$1.400.000 o sin precio en la última revisión, y equipos sin precios.
+  - Para revisar un commit ya hecho: `node scripts/validar-datos.mjs --base HEAD~1`.
 
 ## Datos
 

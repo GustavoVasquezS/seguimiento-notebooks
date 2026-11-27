@@ -9,7 +9,7 @@ Procedimiento para actualizar `data/precios.json` (a mano o con Claude). Las reg
 3. Anota el precio más bajo que se puede pagar **sin tarjeta de tienda** y su condición. El precio con tarjeta de tienda va en `nota`.
 4. Agrega las filas **al final** de `data/precios.json`, todas con la misma `fecha` (hora de Chile redondeada al minuto, formato `2026-11-27T15:59:00-03:00`).
 5. Si encuentras un equipo nuevo que cumple los requisitos, agrégalo a `data/equipos.json` con su puntaje (escala en `CLAUDE.md`). Máximo 2 por revisión.
-6. Corre `npm run validar`.
+6. Corre `npm run validar` **antes del commit**: compara contra el último commit para confirmar que solo agregaste filas al final. Corrige los errores y revisa los avisos (saltos de precio grandes, más de una fecha en la revisión, equipos nuevos fuera de rango).
 7. Commit y push:
 
    ```bash
