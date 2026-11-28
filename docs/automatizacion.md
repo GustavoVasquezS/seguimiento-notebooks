@@ -8,9 +8,10 @@ El sitio se actualiza solo, en dos niveles.
 
 1. `node scripts/revisar-precios.mjs` revisa cada equipo de `data/equipos.json`:
    - **Directo en la tienda:** Paris (precio internet y precio Cencosud de la página), Tecnomas (precio por transferencia) y OPC Store (JSON de Shopify).
-   - **API pública de SoloTodo** (`solotodo_id` de cada equipo) para el resto de las tiendas: Falabella, Ripley, PC Factory, Lider y otras. Solo se usan datos de menos de 2 horas. Se omite Mercado Libre.
+   - **API pública de SoloTodo** (`solotodo_id` de cada equipo) para el resto de las tiendas: Falabella, Ripley, PC Factory, Lider y otras. Solo se usan datos de menos de 6 horas: SoloTodo revisa Falabella y Ripley cada ~3 horas, y la nota de la fila dice la hora del dato. Se omite Mercado Libre.
    - En Falabella, Paris, Ripley, Lider y Hites el precio oferta de SoloTodo es con tarjeta de tienda: se registra el precio normal y el de tarjeta va en `nota`.
    - Agrega una revisión al final de `data/precios.json` **solo si cambió algo** (precio, condición o tiendas con stock).
+   - Si la tienda responde 404 (retiró la página del producto), cuenta como sin stock.
    - Si una tienda que tenía stock en la revisión anterior no se pudo verificar, no escribe nada y el workflow falla. Así una tienda caída no aparece como "sin stock". La hora siguiente lo vuelve a intentar.
 2. `node scripts/buscar-candidatos.mjs` escribe en `data/candidatos.json` los notebooks de SoloTodo que cumplen los requisitos y no están en `equipos.json`.
 3. `npm run validar`: si hay errores, no se hace commit.

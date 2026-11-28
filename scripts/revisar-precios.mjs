@@ -3,7 +3,7 @@
 //   --dry  muestra la revisión sin escribir data/precios.json
 // Fuentes, en orden de preferencia:
 //   1. La página de la tienda, cuando se puede leer (Paris, Tecnomas, OPC Store).
-//   2. La API pública de SoloTodo, si su dato tiene menos de 2 horas.
+//   2. La API pública de SoloTodo, si su dato tiene menos de 6 horas (SoloTodo revisa Falabella y Ripley cada ~3 horas).
 // Agrega una revisión al final de data/precios.json solo si cambió algo (precio, condición o tiendas con stock).
 // Si una tienda que tenía stock en la revisión anterior no se pudo verificar, no escribe nada y sale con código 1:
 // así una tienda caída o un bloqueo no aparecen como "sin stock".
@@ -14,7 +14,7 @@ const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const DRY = process.argv.includes('--dry');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const API = 'https://publicapi.solotodo.com';
-const FRESCO_MS = 2 * 3600e3;
+const FRESCO_MS = 6 * 3600e3;
 const PRECIO_MIN = 300000, PRECIO_MAX = 3000000;
 
 // En estas tiendas el precio oferta de SoloTodo exige la tarjeta de la tienda: se usa el precio normal.
@@ -41,7 +41,7 @@ async function pedir(url, comoJson, headers = NAVEGADOR) {
         await new Promise((res) => setTimeout(res, espera * 1000));
         continue;
       }
-      if (!r.ok) { const e = new Error('HTTP ' + r.status); e.final = true; throw e; }
+      if (!r.ok) { const e = new Error('HTTP ' + r.status); e.final = true; e.status = r.status; throw e; }
       return comoJson ? await r.json() : await r.text();
     } catch (e) {
       ultimo = e;
@@ -176,6 +176,8 @@ for (const e of equipos) {
       if (r.precio_normal == null && prev?.precio_normal > r.precio) r.precio_normal = prev.precio_normal;
       estado.set(tienda, { fila: { tienda, ...r, url, nota: [r.nota, 'Leído en la tienda'].filter(Boolean).join('. ') } });
     } catch (err) {
+      // 404 o 410: la tienda retiró la página del producto, así que no se puede comprar.
+      if (err.status === 404 || err.status === 410) { estado.set(tienda, { agotado: true }); continue; }
       estado.set(tienda, { error: err.message });
     }
   }
