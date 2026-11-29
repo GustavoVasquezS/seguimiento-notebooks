@@ -5,8 +5,10 @@
 //   1. La página de la tienda, cuando se puede leer (Paris, Tecnomas, OPC Store).
 //   2. La API pública de SoloTodo, si su dato tiene menos de 6 horas (SoloTodo revisa Falabella y Ripley cada ~3 horas).
 // Agrega una revisión al final de data/precios.json solo si cambió algo (precio, condición o tiendas con stock).
-// Si una tienda que tenía stock en la revisión anterior no se pudo verificar, no escribe nada y sale con código 1:
-// así una tienda caída o un bloqueo no aparecen como "sin stock".
+// Si una tienda que tenía stock en la revisión anterior no se pudo verificar (bloqueo, página caída, dato viejo en
+// SoloTodo), conserva su último precio verificado hasta 24 horas, con la nota "Sin verificar desde dd-mm hh:mm (motivo)".
+// Pasadas las 24 horas, la tienda queda como sin stock. Así una falla puntual no muestra un "sin stock" falso ni detiene
+// la revisión de las demás tiendas.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -15,6 +17,8 @@ const DRY = process.argv.includes('--dry');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const API = 'https://publicapi.solotodo.com';
 const FRESCO_MS = 6 * 3600e3;
+const MANTENER_MS = 24 * 3600e3;
+const SIN_VERIFICAR = 'Sin verificar desde';
 const PRECIO_MIN = 300000, PRECIO_MAX = 3000000;
 
 // En estas tiendas el precio oferta de SoloTodo exige la tarjeta de la tienda: se usa el precio normal.
@@ -147,6 +151,8 @@ const equipos = leer('data/equipos.json').rows;
 const precios = leer('data/precios.json').rows;
 const ultimaFecha = precios.reduce((a, p) => (Date.parse(p.fecha) > Date.parse(a) ? p.fecha : a), precios[0].fecha);
 const ultima = precios.filter((p) => p.fecha === ultimaFecha);
+// "2026-11-28T12:16:00-03:00" -> "28-11 12:16" (las fechas ya vienen en hora de Chile).
+const fechaCorta = (f) => `${f.slice(8, 10)}-${f.slice(5, 7)} ${f.slice(11, 16)}`;
 const previa = (id, tienda) => precios.filter((p) => p.equipo_id === id && p.tienda === tienda).at(-1);
 
 const tiendas = Object.fromEntries((await pedir(API + '/stores/?page_size=500', true)).map((s) => [s.id, nombreTienda(s.name)]));
@@ -210,9 +216,21 @@ for (const e of equipos) {
       filas.push({ equipo_id: e.id, ...f });
     }
   }
+  // 4. Tiendas con stock en la revisión anterior que ahora no se pudieron verificar: se conserva su último precio
+  // verificado hasta MANTENER_MS. Después quedan como sin stock.
   for (const p of ultima.filter((x) => x.equipo_id === e.id)) {
     const s = estado.get(p.tienda);
-    if (!s || s.error) sinVerificar.push(`${e.id} en ${p.tienda}: ${s?.error || 'sin dato reciente'}`);
+    if (s && !s.error) continue;
+    const motivo = s?.error || 'sin dato reciente';
+    const verificada = precios.filter((x) => x.equipo_id === e.id && x.tienda === p.tienda && !(x.nota || '').startsWith(SIN_VERIFICAR)).at(-1);
+    const desde = verificada?.fecha ?? p.fecha;
+    if (ahora - Date.parse(desde) >= MANTENER_MS) {
+      avisos.push(`${e.id} en ${p.tienda}: ${motivo}; sin verificar desde ${fechaCorta(desde)}, queda sin stock`);
+      continue;
+    }
+    sinVerificar.push(`${e.id} en ${p.tienda}: ${motivo} (se conserva el precio verificado el ${fechaCorta(desde)})`);
+    filas.push({ equipo_id: e.id, tienda: p.tienda, precio: p.precio, condicion: p.condicion, precio_normal: p.precio_normal ?? null, url: p.url,
+      nota: `${SIN_VERIFICAR} ${fechaCorta(desde)} (${motivo}). Se conserva el último precio verificado.` });
   }
 }
 
@@ -230,9 +248,8 @@ console.log(`Revisión ${fecha}: ${nuevas.length} filas (anterior ${ultimaFecha}
 for (const c of cambios) console.log('  ' + c);
 
 if (sinVerificar.length) {
-  console.log('No se escribe la revisión: hay tiendas con stock en la revisión anterior que no se pudieron verificar.');
+  console.log('Tiendas sin verificar (se conserva su último precio verificado):');
   for (const s of sinVerificar) console.log('  ' + s);
-  process.exit(1);
 }
 if (!nuevas.length) { console.log('No se escribe la revisión: no se encontró ninguna tienda con stock.'); process.exit(1); }
 if (!cambios.length) { console.log('Sin cambios respecto de la revisión anterior.'); process.exit(0); }

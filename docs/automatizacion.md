@@ -1,6 +1,6 @@
 # Actualización automática
 
-El sitio se actualiza solo, en dos niveles.
+El sitio se actualiza solo, en tres niveles: GitHub Actions y una tarea en el PC del comprador revisan los precios cada hora, y Claude revisa equipos nuevos 2 veces al día.
 
 ## 1. Precios y stock, cada hora (GitHub Actions)
 
@@ -12,7 +12,8 @@ El sitio se actualiza solo, en dos niveles.
    - En Falabella, Paris, Ripley, Lider y Hites el precio oferta de SoloTodo es con tarjeta de tienda: se registra el precio normal y el de tarjeta va en `nota`.
    - Agrega una revisión al final de `data/precios.json` **solo si cambió algo** (precio, condición o tiendas con stock).
    - Si la tienda responde 404 (retiró la página del producto), cuenta como sin stock.
-   - Si una tienda que tenía stock en la revisión anterior no se pudo verificar, no escribe nada y el workflow falla. Así una tienda caída no aparece como "sin stock". La hora siguiente lo vuelve a intentar.
+   - Si una tienda que tenía stock en la revisión anterior no se pudo verificar (bloqueo, página caída o dato viejo en SoloTodo), se conserva su último precio verificado por hasta 24 horas, con la nota "Sin verificar desde dd-mm hh:mm (motivo)". Pasadas las 24 horas, la tienda queda como sin stock. Así una falla puntual no muestra un "sin stock" falso ni detiene la revisión de las demás tiendas.
+   - **Paris bloquea las lecturas desde GitHub** (HTTP 403) y SoloTodo no tiene datos de Paris de varios equipos. Desde GitHub, Paris queda "sin verificar"; lo actualiza la tarea del PC (sección 1b).
 2. `node scripts/buscar-candidatos.mjs` escribe en `data/candidatos.json` los notebooks de SoloTodo que cumplen los requisitos y no están en `equipos.json`.
 3. `npm run validar`: si hay errores, no se hace commit.
 4. Si `data/` cambió, hace commit y push a `main` como `github-actions[bot]`. Vercel publica cada push.
@@ -29,6 +30,24 @@ gh run list --workflow precios.yml       # últimas ejecuciones
 ```
 
 Sin `gh`, se puede correr a mano desde GitHub: pestaña **Actions** → **Precios cada hora** → **Run workflow**.
+
+GitHub ejecuta los workflows programados con atraso y a veces se salta horas (el 28-nov-2026 corrió 3 veces en 24 horas). La tarea del PC cubre esas horas mientras el PC está encendido.
+
+## 1b. Precios desde el PC, cada hora (Programador de tareas de Windows)
+
+`scripts/revision-pc.ps1` hace lo mismo que el workflow, pero desde la red de la casa, donde Paris sí responde:
+
+- Trabaja en un clon aparte, `%LOCALAPPDATA%seguimiento-notebooks-bot`, que deja igual a `origin/main` antes de cada revisión. No toca la carpeta de desarrollo.
+- Corre `revisar-precios.mjs`, `buscar-candidatos.mjs` y el validador. Si `data/` cambió, hace commit ("Datos: revisión automática desde el PC …") y push a `main` con el autor y correo noreply de la carpeta de desarrollo. Si el push es rechazado porque `main` avanzó, repite la revisión una vez.
+- Corre en el minuto 47 de cada hora, solo con la sesión de Windows iniciada. Si el PC estaba apagado o suspendido, corre apenas vuelve.
+- Registro: `%LOCALAPPDATA%seguimiento-notebooks-bot.log`.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scriptsevision-pc.ps1               # una revisión ahora
+powershell -NoProfile -ExecutionPolicy Bypass -File scriptsevision-pc.ps1 -Instalar      # crea la tarea de cada hora
+powershell -NoProfile -ExecutionPolicy Bypass -File scriptsevision-pc.ps1 -Desinstalar   # borra la tarea
+Get-Content $env:LOCALAPPDATAseguimiento-notebooks-bot.log -Tail 30                        # últimas líneas del registro
+```
 
 ### Si algo falla
 
