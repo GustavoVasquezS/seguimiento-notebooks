@@ -42,6 +42,16 @@
    "ficha": "https://www.solotodo.cl/products/407886"
   },
   {
+   "solotodo_id": 408440,
+   "nombre": "Acer Nitro V15 Nitro V 15 ANV15-A31-R88H-2 [NH.U3NAL.00A.2]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "AMD Ryzen 7 170",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 15.6\" (1920x1080) 165 Hz",
+   "ficha": "https://www.solotodo.cl/products/408440"
+  },
+  {
    "solotodo_id": 422540,
    "nombre": "MSI Cyborg 15 C13WE-093US",
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
