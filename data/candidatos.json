@@ -12,6 +12,16 @@
    "ficha": "https://www.solotodo.cl/products/255322"
   },
   {
+   "solotodo_id": 273373,
+   "nombre": "HP Omen 16-WD0012LA [A14LZLA]",
+   "gpu": "NVIDIA GeForce RTX 4060 (8 GB)",
+   "cpu": "Intel Core i7-13620H",
+   "ram": "16 GB DDR5 (5200 MHz)",
+   "ssd": "1 TB",
+   "pantalla": "LED 16.1\" (1920x1080) 165 Hz",
+   "ficha": "https://www.solotodo.cl/products/273373"
+  },
+  {
    "solotodo_id": 378949,
    "nombre": "Gigabyte Gaming A16 3TH [3THK3LA893PD]",
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
