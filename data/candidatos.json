@@ -12,6 +12,16 @@
    "ficha": "https://www.solotodo.cl/products/255322"
   },
   {
+   "solotodo_id": 279456,
+   "nombre": "ASUS ROG Strix G16 G614PH-S5052W [90NR0KX7-M002B0]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "AMD Ryzen 9 8940HX",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 16.0\" (2560x1600) 165 Hz",
+   "ficha": "https://www.solotodo.cl/products/279456"
+  },
+  {
    "solotodo_id": 378949,
    "nombre": "Gigabyte Gaming A16 3TH [3THK3LA893PD]",
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
