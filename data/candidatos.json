@@ -2,16 +2,6 @@
  "nota": "Notebooks en SoloTodo que cumplen GPU, RAM, SSD, pantalla y precio (oferta ≤ $1.400.000) y no están en equipos.json ni en descartados.json. Claude los revisa, confirma precio pagable y stock en la tienda, y agrega los que sirvan con su puntaje.",
  "rows": [
   {
-   "solotodo_id": 255322,
-   "nombre": "HP Victus 16-R1015LA [A14LXLA]",
-   "gpu": "NVIDIA GeForce RTX 4060 (8 GB)",
-   "cpu": "Intel Core i7-14650HX",
-   "ram": "16 GB DDR5 (5600 MHz)",
-   "ssd": "1 TB",
-   "pantalla": "LED 16.1\" (1920x1080) 144 Hz",
-   "ficha": "https://www.solotodo.cl/products/255322"
-  },
-  {
    "solotodo_id": 279456,
    "nombre": "ASUS ROG Strix G16 G614PH-S5052W [90NR0KX7-M002B0]",
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
