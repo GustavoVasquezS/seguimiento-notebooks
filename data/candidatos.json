@@ -102,6 +102,16 @@
    "ficha": "https://www.solotodo.cl/products/422540"
   },
   {
+   "solotodo_id": 428416,
+   "nombre": "ASUS TUF Gaming 16 FX610JH-TU118W [90NR0QS1-M006S0]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "Intel Core i5-i5-14450HX",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 16.0\" (1920x1200) 144 Hz",
+   "ficha": "https://www.solotodo.cl/products/428416"
+  },
+  {
    "solotodo_id": 429631,
    "nombre": "Dell Alienware 15 DA15260 [LDA15260-5560BLK-PUS]",
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
