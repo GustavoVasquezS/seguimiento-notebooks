@@ -2,16 +2,6 @@
  "nota": "Notebooks en SoloTodo que cumplen GPU, RAM, SSD, pantalla y precio (oferta ≤ $1.400.000) y no están en equipos.json ni en descartados.json. Claude los revisa, confirma precio pagable y stock en la tienda, y agrega los que sirvan con su puntaje.",
  "rows": [
   {
-   "solotodo_id": 279456,
-   "nombre": "ASUS ROG Strix G16 G614PH-S5052W [90NR0KX7-M002B0]",
-   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
-   "cpu": "AMD Ryzen 9 8940HX",
-   "ram": "16 GB DDR5 (5600 MHz)",
-   "ssd": "512 GB",
-   "pantalla": "LED 16.0\" (2560x1600) 165 Hz",
-   "ficha": "https://www.solotodo.cl/products/279456"
-  },
-  {
    "solotodo_id": 378949,
    "nombre": "Gigabyte Gaming A16 3TH [3THK3LA893PD]",
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
@@ -80,16 +70,6 @@
    "ssd": "512 GB",
    "pantalla": "LED 15.6\" (1920x1080) 165 Hz",
    "ficha": "https://www.solotodo.cl/products/408440"
-  },
-  {
-   "solotodo_id": 422536,
-   "nombre": "HP Omen HyperX 15-GB0090WM [CS3N8UA]",
-   "gpu": "NVIDIA GeForce RTX 5070 (8 GB)",
-   "cpu": "AMD Ryzen 9 8940HX",
-   "ram": "16 GB DDR5 (5200 MHz)",
-   "ssd": "1 TB",
-   "pantalla": "LED 15,3\" (2560x1600) 180 Hz",
-   "ficha": "https://www.solotodo.cl/products/422536"
   },
   {
    "solotodo_id": 422540,
