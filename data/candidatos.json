@@ -32,16 +32,6 @@
    "ficha": "https://www.solotodo.cl/products/397469"
   },
   {
-   "solotodo_id": 404372,
-   "nombre": "Acer Nitro V15 Nitro V 15 ANV15-A31-R88H-1 [NH.U3NAL.00A.1]",
-   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
-   "cpu": "AMD Ryzen 7 170",
-   "ram": "24 GB DDR5 (5600 MHz)",
-   "ssd": "512 GB",
-   "pantalla": "LED 15.6\" (1920x1080) 165 Hz",
-   "ficha": "https://www.solotodo.cl/products/404372"
-  },
-  {
    "solotodo_id": 407886,
    "nombre": "ASUS TUF Gaming 16 FX610JH-TU119W [90NR0QS1-M006T0]",
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
@@ -100,6 +90,16 @@
    "ssd": "512 GB",
    "pantalla": "LED 15,3\" (1920x1200) 165 Hz",
    "ficha": "https://www.solotodo.cl/products/429631"
+  },
+  {
+   "solotodo_id": 432359,
+   "nombre": "Lenovo LOQ 15IRX10 [83JEX01HR1]",
+   "gpu": "NVIDIA GeForce RTX 5060 (8 GB)",
+   "cpu": "Intel Core i7-13650HX",
+   "ram": "24 GB DDR5 (4800 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 15.6\" (1920x1080) 144 Hz",
+   "ficha": "https://www.solotodo.cl/products/432359"
   }
  ]
 }
