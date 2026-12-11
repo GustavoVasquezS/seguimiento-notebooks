@@ -90,16 +90,6 @@
    "ssd": "512 GB",
    "pantalla": "LED 15,3\" (1920x1200) 165 Hz",
    "ficha": "https://www.solotodo.cl/products/429631"
-  },
-  {
-   "solotodo_id": 432359,
-   "nombre": "Lenovo LOQ 15IRX10 [83JEX01HR1]",
-   "gpu": "NVIDIA GeForce RTX 5060 (8 GB)",
-   "cpu": "Intel Core i7-13650HX",
-   "ram": "24 GB DDR5 (4800 MHz)",
-   "ssd": "512 GB",
-   "pantalla": "LED 15.6\" (1920x1080) 144 Hz",
-   "ficha": "https://www.solotodo.cl/products/432359"
   }
  ]
 }
