@@ -2,6 +2,16 @@
  "nota": "Notebooks en SoloTodo que cumplen GPU, RAM, SSD, pantalla y precio (oferta ≤ $1.400.000) y no están en equipos.json ni en descartados.json. Claude los revisa, confirma precio pagable y stock en la tienda, y agrega los que sirvan con su puntaje.",
  "rows": [
   {
+   "solotodo_id": 292855,
+   "nombre": "ASUS TUF Gaming F16 FX608JH-QT059W [90NR0MH1-M003N0]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "Intel Core i5-13450HX",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 16.0\" (2560x1600) 165 Hz",
+   "ficha": "https://www.solotodo.cl/products/292855"
+  },
+  {
    "solotodo_id": 378949,
    "nombre": "Gigabyte Gaming A16 3TH [3THK3LA893PD]",
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
@@ -80,6 +90,16 @@
    "ssd": "512 GB",
    "pantalla": "LED 15,3\" (1920x1200) 165 Hz",
    "ficha": "https://www.solotodo.cl/products/429631"
+  },
+  {
+   "solotodo_id": 433378,
+   "nombre": "Acer Nitro V 15 ANV15-41-R1KL-1 (clone)",
+   "gpu": "NVIDIA GeForce RTX 4060 (8 GB)",
+   "cpu": "AMD Ryzen 7 7735HS",
+   "ram": "32 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 15.6\" (1920x1080) 165 Hz",
+   "ficha": "https://www.solotodo.cl/products/433378"
   }
  ]
 }
