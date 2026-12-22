@@ -32,6 +32,26 @@
    "ficha": "https://www.solotodo.cl/products/397469"
   },
   {
+   "solotodo_id": 400304,
+   "nombre": "Lenovo LOQ 15AHP11 [83TN00BQCL]",
+   "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
+   "cpu": "AMD Ryzen 7 250",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 15,3\" (1920x1200) 165 Hz",
+   "ficha": "https://www.solotodo.cl/products/400304"
+  },
+  {
+   "solotodo_id": 401548,
+   "nombre": "ASUS TUF Gaming 16 FX610JM-TU111W [90NR0QT1-M006D0]",
+   "gpu": "NVIDIA GeForce RTX 5060 (8 GB)",
+   "cpu": "Intel Core i7-14650HX",
+   "ram": "16 GB DDR5 (5600 MHz)",
+   "ssd": "512 GB",
+   "pantalla": "LED 16.0\" (1920x1200) 144 Hz",
+   "ficha": "https://www.solotodo.cl/products/401548"
+  },
+  {
    "solotodo_id": 407886,
    "nombre": "ASUS TUF Gaming 16 FX610JH-TU119W [90NR0QS1-M006T0]",
    "gpu": "NVIDIA GeForce RTX 5050 (8 GB)",
